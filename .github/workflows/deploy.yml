@@ -1,4 +1,4 @@
-name: Deploy MindPlay to GitHub Pages
+name: Deploy Bee MindGames to GitHub Pages
 
 on:
   push:
