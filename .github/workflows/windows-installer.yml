@@ -1,0 +1,44 @@
+name: Build Bee MindGames for Windows
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows-installer:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build web app
+        run: npm run build -- --base=./
+      - name: Package Windows installer
+        run: npx electron-builder --win nsis
+      - name: Save installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bee-mindgames-windows-installer-${{ github.ref_name }}
+          path: release/*.exe
+          if-no-files-found: error
+      - name: Create GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          gh release create $env:GITHUB_REF_NAME --repo $env:GITHUB_REPOSITORY --title "Bee MindGames $env:GITHUB_REF_NAME" --generate-notes
+          Get-ChildItem release -Filter '*.exe' | ForEach-Object {
+            gh release upload $env:GITHUB_REF_NAME $_.FullName --repo $env:GITHUB_REPOSITORY
+          }

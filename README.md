@@ -35,9 +35,22 @@ Every game has a visible start button, and games with separate rounds have visib
 
 The gesture classifier is heuristic and works best when the hand is upright, centered, and clearly lit. Hand poses are not recognized equally well for all orientations or camera qualities. There is no pose/body tracking model, custom trained classifier, server, or account. Webcam frames are not uploaded or recorded. Camera is off until explicitly started and leaving a game stops its stream. Game records are stored in local storage.
 
-## Install on desktop
+## Download the Windows app
 
-Bee MindGames is a progressive web app. Open its HTTPS website in Microsoft Edge or Google Chrome and choose **Install App** in the arcade header. If the browser does not show an install prompt, open its menu and choose **Install Bee MindGames**. It opens in its own desktop window and receives the custom bee app icon. The service worker caches the app shell; the first visit and hand-tracker download require an internet connection.
+Download **Bee MindGames Setup** from the [latest GitHub release](https://github.com/batool615/Bee-MindGames/releases/latest), run the `.exe`, and follow the installer. It installs the desktop app with a bee icon and adds a desktop shortcut plus a Start menu entry. The installer is not code-signed yet, so Windows may show a SmartScreen warning; only run the installer downloaded from this repository's Releases page.
+
+The app runs locally on your PC, but the first hand-tracker start downloads MediaPipe from its public CDNs and needs an internet connection. Camera access is requested by the app and camera frames stay on your device.
+
+## Build the Windows installer yourself
+
+On Windows, install Node.js 22 or newer and run:
+
+```bash
+npm ci
+npm run desktop:installer
+```
+
+The installer is written to `release/`. To launch the desktop build without creating an installer, use `npm run desktop`.
 
 ## Production build
 
@@ -46,6 +59,6 @@ npm run build
 npm run preview
 ```
 
-## Publish with GitHub Pages
+## Download from GitHub
 
-The included GitHub Actions workflow builds the app with the repository's Pages path and deploys it to GitHub Pages. In the repository settings, enable **Pages → Build and deployment → GitHub Actions**. The resulting HTTPS site supports camera access and desktop app installation.
+The Windows workflow builds an installer for pushes to `main`. To publish a versioned downloadable release, update the version in `package.json`, push a matching version tag (for example `v1.0.0`), and the workflow attaches the installer `.exe` to a GitHub Release. GitHub Pages is not required.

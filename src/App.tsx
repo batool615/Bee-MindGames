@@ -284,6 +284,7 @@ function App() {
   const [musicError, setMusicError] = useState('')
   const audioContextRef = useRef<AudioContext | null>(null)
   const musicTimerRef = useRef<number | null>(null)
+  const isDesktopApp = window.location.protocol === 'file:'
 
   useEffect(() => {
     const handleInstallPrompt = (event: Event) => {
@@ -373,7 +374,7 @@ function App() {
           <button className="music-button" onClick={toggleMusic} disabled={musicBusy} aria-pressed={musicOn} aria-label={musicOn ? 'Turn music off' : 'Turn music on'}>
             <span aria-hidden="true">{musicOn ? '♫' : '♪'}</span> MUSIC {musicOn ? 'ON' : 'OFF'}
           </button>
-          <button className="install-button" onClick={installApp}>▣ INSTALL APP</button>
+          {!isDesktopApp && <button className="install-button" onClick={installApp}>▣ INSTALL APP</button>}
         </div>
       </header>
       {(installHint || musicError) && <div className="install-hint" role="status">{musicError || installHint}<button onClick={() => { setInstallHint(''); setMusicError('') }} aria-label="Dismiss message">×</button></div>}
