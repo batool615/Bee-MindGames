@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "Bee MindGames — Pixel Garden Arcade",
+  "short_name": "Bee MindGames",
+  "description": "A cozy pixel-art arcade played with your hands.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#c8ecb2",
+  "theme_color": "#c8ecb2",
+  "icons": [
+    {
+      "src": "bee-mindgames-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "bee-mindgames-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

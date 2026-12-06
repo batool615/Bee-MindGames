@@ -1,0 +1,25 @@
+:root {
+  font-family: 'Courier New', monospace;
+  color: #29364a;
+  background: #d7eff2;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-size: 17px;
+  --ink: #29364a;
+  --sky: #bde5ed;
+  --cream: #fff8df;
+  --grass: #a7d6a0;
+  --dark-grass: #70ae7e;
+  --pink: #f3b4c7;
+  --lavender: #c6b9e8;
+  --blue: #a9d8ed;
+  --yellow: #f5d477;
+  --peach: #f2b69a;
+  --green: #b1db9f;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 300px; min-height: 100vh; background: var(--sky); }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 4px solid #ee8fa8; outline-offset: 3px; }
