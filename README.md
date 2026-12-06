@@ -4,6 +4,22 @@
 
 Bee MindGames is a cozy pixel-art arcade. Choose one of four mini-games with a mouse or touch screen, then use camera-tracked hand gestures to play. Optional original chiptune music is generated in your browser and starts only when you turn it on.
 
+> **[Download Bee MindGames Setup 1.0.1 (.exe)](https://github.com/batool615/Bee-MindGames/releases/download/v1.0.1/Bee.MindGames.Setup.1.0.1.exe)** · [View the latest release](https://github.com/batool615/Bee-MindGames/releases/latest)
+
+## Screenshots and game tour
+
+![Animated tour of the four Bee MindGames](docs/media/bee-mindgames-tour.gif)
+
+![Bee MindGames pixel garden arcade with four game cards](docs/media/arcade-home.png)
+
+| MindGame | Gesture Memory |
+| --- | --- |
+| ![MindGame rock-paper-scissors screen](docs/media/mindgame.png) | ![Gesture Memory pattern screen](docs/media/gesture-memory.png) |
+
+| MirrorBot | AirBattle |
+| --- | --- |
+| ![MirrorBot pose-matching screen](docs/media/mirrorbot.png) | ![AirBattle spell duel screen](docs/media/airbattle.png) |
+
 ## Run locally
 
 ```bash

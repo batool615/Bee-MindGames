@@ -74,7 +74,7 @@
 .game-screen { max-width: 850px; margin: auto; padding: 28px 24px 65px; }
 .back-button { padding: 9px 12px; background: var(--cream); border: 3px solid var(--ink); box-shadow: 3px 3px var(--ink); font: bold 10px 'Courier New', monospace; }
 .game-board { margin-top: 17px; padding: 24px; background: var(--cream); border: 4px solid var(--ink); box-shadow: 7px 7px var(--ink); text-align: center; }
-.board-heading { padding: 10px 0 18px; border-bottom: 3px dashed #c3bdaf; }
+.board-heading { position: relative; padding: 10px 0 18px; border-bottom: 3px dashed #c3bdaf; }
 .board-heading .level-number { color: #718071; }
 .board-heading h1 { margin: 13px 0 4px; font: bold 20px 'Courier New', monospace; }
 .board-heading p { margin: 0; color: #6f7783; font-size: 22px; }
