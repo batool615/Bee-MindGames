@@ -25,7 +25,7 @@ jobs:
       - name: Build web app
         run: npm run build -- --base=./
       - name: Package Windows installer
-        run: npx electron-builder --win nsis
+        run: npx electron-builder --win nsis --publish never
       - name: Save installer artifact
         uses: actions/upload-artifact@v4
         with:

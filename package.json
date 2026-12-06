@@ -1,7 +1,7 @@
 {
   "name": "bee-mindgames",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A pixel-art hand-gesture arcade for Windows.",
   "author": "Batool Aloran",
   "type": "module",
@@ -12,7 +12,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "desktop": "npm run build -- --base=./ && electron .",
-    "desktop:installer": "npm run build -- --base=./ && electron-builder --win nsis"
+    "desktop:installer": "npm run build -- --base=./ && electron-builder --win nsis --publish never"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "^1.3.0",
